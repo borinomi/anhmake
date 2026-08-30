@@ -15,26 +15,44 @@ export const stats = [
 export default function StatsBar() {
   const t = useTranslations("StatsBar");
   return (
-    <section className="py-8 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-5xl mx-auto">
-        <div className="bg-white border border-gray-200 rounded-2xl px-6 py-6 flex flex-col md:flex-row items-center gap-6 shadow-sm">
-          <div className="flex items-center gap-10 justify-center md:justify-start">
+    <section className="py-10 px-6 md:px-16 bg-gray-100 print:hidden">
+      <div className="container mx-auto">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-8">
+          {/* Logos */}
+          <div className="flex items-center gap-6">
             {badges.map((badge) => (
-              <div key={badge.label} className="flex items-center justify-center px-3 py-2">
-                <Image src={badge.logo} alt={badge.alt} width={100} height={100} className="object-contain" />
+              <div
+                key={badge.label}
+                className="w-10 h-10 rounded-full border bg-white/90 flex items-center justify-center shadow-sm hover:scale-105 transition-all"
+              >
+                <Image
+                  src={badge.logo}
+                  alt={badge.alt}
+                  width={28}
+                  height={28}
+                  className="object-contain"
+                />
               </div>
             ))}
           </div>
-          <div className="hidden md:block w-px h-12 bg-gray-200 shrink-0" />
-          <div className="block md:hidden w-full h-px bg-gray-200" />
-          <div className="flex flex-wrap items-center justify-center md:justify-end gap-6 flex-1 ml-auto">
+
+          {/* Divider */}
+          <div className="hidden md:block w-px h-10 bg-gray-300" />
+          <div className="block md:hidden w-full h-px bg-gray-300" />
+
+          {/* Stats */}
+          <div className="flex flex-wrap items-center justify-center md:justify-end gap-10 flex-1">
             {stats.map((stat, i) => (
-              <div key={stat.key} className="flex items-center gap-6">
+              <div key={stat.key} className="flex items-center gap-10">
                 <div className="text-center">
-                  <p className="text-2xl font-bold text-axe-dark">{stat.value}</p>
-                  <p className="text-sm text-gray-500">{t(stat.key as "workflows" | "clients" | "hours")}</p>
+                  <p className="text-2xl font-bold text-black">{stat.value}</p>
+                  <p className="text-sm text-gray-600">
+                    {t(stat.key as "workflows" | "clients" | "hours")}
+                  </p>
                 </div>
-                {i < stats.length - 1 && <div className="hidden sm:block w-px h-8 bg-gray-200" />}
+                {i < stats.length - 1 && (
+                  <div className="hidden sm:block w-px h-8 bg-gray-300" />
+                )}
               </div>
             ))}
           </div>

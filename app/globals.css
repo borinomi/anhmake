@@ -1,10 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
 
 @theme inline {
   --color-axe-dark: #0e1b30;
   --color-axe-blue: #1d3d8c;
   --color-axe-bg: #f0efeb;
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-inter), 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  /* Stefania pastel palette — used ONLY on small card-level elements */
+  --color-pastel-pink: #FFD6E0;
+  --color-pastel-purple: #E0D6FF;
+  --color-pastel-mint: #C1F0DB;
 }
 
 :root {
@@ -84,6 +90,32 @@ body {
 
 .animate-spin-slow {
   animation: spin-slow 8s linear infinite;
+}
+
+/* Stefania-style section fade-in */
+.section-fade {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.section-fade.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stefania nav-link underline hover */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: currentColor;
+  transition: width 0.2s ease;
+}
+.nav-link:hover::after {
+  width: 100%;
 }
 
 /* Noise texture overlay */
