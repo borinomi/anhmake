@@ -46,53 +46,67 @@ const socialLinks = [
 export default function Footer() {
   const t = useTranslations("Footer");
   return (
-    <footer className="bg-axe-dark text-white">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
-          <div className="md:col-span-2">
-            <Link href="/" className="inline-flex items-center gap-2 font-semibold text-white text-lg mb-4">
-              <Image src="/logo.png" alt="Anhmake" width={32} height={32} className="object-contain brightness-0 invert" />
-              Anhmake
-            </Link>
-            <p className="text-sm text-white/50 leading-relaxed mb-6">{t("tagline")}</p>
-            <div className="flex items-center gap-3">
-              {socialLinks.map((social) => (
-                <Link
-                  key={social.label}
-                  href={social.href}
-                  aria-label={social.label}
-                  target={social.href !== "#" && !social.href.startsWith("mailto") ? "_blank" : undefined}
-                  rel={social.href !== "#" && !social.href.startsWith("mailto") ? "noopener noreferrer" : undefined}
-                  className="w-9 h-9 flex items-center justify-center rounded-full bg-white/10 text-white/70 hover:bg-axe-blue hover:text-white transition-colors duration-200"
-                >
-                  {social.icon}
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          <div className="md:col-span-1">
-            <h3 className="text-xs font-bold text-white/40 uppercase tracking-widest mb-5">{t("services")}</h3>
-            <ul className="space-y-3">
-              <li><Link href="/ai-automation" className="text-sm text-white/60 hover:text-white transition-colors duration-200">{t("aiAutomation")}</Link></li>
-              <li><Link href="/n8n-automation" className="text-sm text-white/60 hover:text-white transition-colors duration-200">{t("n8nAutomation")}</Link></li>
-            </ul>
-          </div>
-
-          <div className="md:col-span-1">
-            <h3 className="text-xs font-bold text-white/40 uppercase tracking-widest mb-5">{t("company")}</h3>
-            <ul className="space-y-3">
-              <li><Link href="/case-studies" className="text-sm text-white/60 hover:text-white transition-colors duration-200">{t("caseStudies")}</Link></li>
-              <li><Link href="/about" className="text-sm text-white/60 hover:text-white transition-colors duration-200">{t("aboutUs")}</Link></li>
-            </ul>
+    /* Stefania footer style: py-10 px-6 bg-gray-100 */
+    <footer className="py-10 px-6 md:px-16 bg-gray-100 text-gray-800 print:hidden">
+      <div className="container mx-auto">
+        {/* Social row */}
+        <div className="flex flex-col items-center mb-6">
+          <div className="flex space-x-4 mb-6">
+            {socialLinks.map((social) => (
+              <Link
+                key={social.label}
+                href={social.href}
+                aria-label={social.label}
+                target={
+                  social.href !== "#" && !social.href.startsWith("mailto")
+                    ? "_blank"
+                    : undefined
+                }
+                rel={
+                  social.href !== "#" && !social.href.startsWith("mailto")
+                    ? "noopener noreferrer"
+                    : undefined
+                }
+                className="w-10 h-10 rounded-full border bg-white/90 text-gray-700 flex items-center justify-center transition-all hover:scale-105 shadow-sm"
+              >
+                {social.icon}
+              </Link>
+            ))}
           </div>
         </div>
 
-        <div className="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-white/30">&copy; 2025 Anhmake. {t("rights")}</p>
-          <div className="flex items-center gap-6">
-            <Link href="/privacy-policy" className="text-xs text-white/30 hover:text-white/60 transition-colors">{t("privacy")}</Link>
-            <Link href="/terms-conditions" className="text-xs text-white/30 hover:text-white/60 transition-colors">{t("terms")}</Link>
+        {/* Divider + copyright */}
+        <div className="border-t border-gray-200 mt-4 pt-6 text-center text-gray-600">
+          <p className="text-sm">
+            &copy; 2025 Anhmake. {t("rights")}
+          </p>
+          <div className="flex items-center justify-center gap-6 mt-3">
+            <Link
+              href="/"
+              className="flex items-center gap-2 font-bold text-black text-base"
+            >
+              <Image
+                src="/logo.png"
+                alt="Anhmake"
+                width={24}
+                height={24}
+                className="object-contain"
+              />
+              Anhmake
+            </Link>
+            <span className="text-gray-400">|</span>
+            <Link
+              href="/privacy-policy"
+              className="text-xs text-gray-500 hover:text-gray-800 transition-colors"
+            >
+              {t("privacy")}
+            </Link>
+            <Link
+              href="/terms-conditions"
+              className="text-xs text-gray-500 hover:text-gray-800 transition-colors"
+            >
+              {t("terms")}
+            </Link>
           </div>
         </div>
       </div>

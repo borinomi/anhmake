@@ -4,30 +4,59 @@ import { useTranslations } from "next-intl";
 export default function Hero() {
   const t = useTranslations("Hero");
   return (
-    <section className="relative overflow-hidden bg-white py-20 md:py-28 lg:py-36">
-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-axe-dark leading-tight tracking-tight mb-6">
+    <section className="pt-32 pb-20 px-6 md:px-16 min-h-screen flex items-center relative bg-white">
+      {/* Single-column centered layout */}
+      <div className="container mx-auto max-w-3xl">
+        <h1 className="text-6xl md:text-7xl font-bold leading-tight mb-6 text-black">
           {t("heading1")}{" "}
-          <span className="inline-block bg-axe-blue text-white px-3 py-1 rounded-md leading-snug">
+          <span
+            className="inline-block"
+            style={{
+              backgroundImage:
+                "linear-gradient(to right, #FFD6E0, #E0D6FF, #C1F0DB)",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              backgroundClip: "text",
+            }}
+          >
             {t("heading2")}
           </span>
         </h1>
-        <p className="mt-8 text-lg md:text-xl text-axe-dark/70 max-w-2xl mx-auto leading-relaxed">
+        <p className="text-xl md:text-2xl text-gray-800 mb-8 leading-relaxed">
           {t("subtext")}
         </p>
-        <div className="mt-10 flex items-center justify-center">
+        <div className="flex flex-wrap gap-4 mt-8">
           <Link
             href="/free-automation-consultation"
-            className="inline-flex items-center gap-2 px-8 py-4 bg-axe-dark text-white font-semibold rounded-full text-base hover:bg-axe-blue transition-colors duration-200 shadow-lg"
+            className="bg-black text-white px-8 py-3 rounded-full hover:bg-gray-800 transition-colors font-medium"
           >
             {t("cta")}
-            <svg className="w-4 h-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+          </Link>
+          <Link
+            href="/case-studies"
+            className="border border-black px-8 py-3 rounded-full hover:bg-gray-50 transition-colors font-medium text-black"
+          >
+            케이스 스터디
           </Link>
         </div>
-        <div className="absolute -top-32 -left-32 w-96 h-96 bg-axe-blue/5 rounded-full blur-3xl pointer-events-none" aria-hidden="true" />
-        <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-axe-blue/5 rounded-full blur-3xl pointer-events-none" aria-hidden="true" />
+      </div>
+
+      {/* Stefania scroll indicator */}
+      <div className="absolute bottom-12 left-1/2 transform -translate-x-1/2">
+        <svg
+          className="h-8 w-8 text-gray-400 cursor-pointer animate-bounce"
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M12 5v14M5 12l7 7 7-7"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
       </div>
     </section>
   );

@@ -42,7 +42,7 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale} className={inter.variable}>
-      <body className="antialiased bg-axe-bg text-axe-dark pt-16">
+      <body className="antialiased bg-white text-gray-900 pt-16">
         <NextIntlClientProvider messages={messages}>
           <Navbar />
           {children}
